@@ -182,3 +182,39 @@ main > .intro:not(.final-cta){background:radial-gradient(ellipse at 74% 56%,#9b4
 .cover-image{width:106vw;right:-3vw;height:48%;top:35%}
 }
 @media(max-width:760px) and (max-height:690px){.scene[data-art] .hero{height:46dvh!important;top:46%!important}.scene[data-art] .mobile-story{bottom:3dvh!important}.scene[data-art] .mobile-story h2{font-size:25px}}
+
+
+/* BRASITA — cover lighting and editorial footer */
+main > .intro:not(.final-cta){
+ isolation:isolate;
+ background:
+ radial-gradient(ellipse at 68% 58%,rgba(180,79,34,.48),transparent 42%),
+ radial-gradient(ellipse at 87% 35%,rgba(112,46,25,.35),transparent 48%),
+ linear-gradient(155deg,#120e0c 0%,#2b1912 38%,#432317 69%,#160f0c 100%);
+}
+main > .intro:not(.final-cta)::before{
+ content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+ background: radial-gradient(ellipse at 50% 49%,transparent 35%,rgba(12,8,6,.45) 100%);
+}
+.cover-mark{color:#f4a9820b}
+.cover-text{letter-spacing:.025em; color:#f4e3d1}
+.cover-actions{gap:clamp(20px,3vw,42px)}
+.cover-actions button{font-family:var(--body);font-size:.92rem;line-height:1.25}
+.cover-actions .start{color:#fff3dc;text-decoration-color:#c88a5e;text-underline-offset:7px;text-decoration-thickness:1px}
+.cover-actions .skip{color:#e4c4a8}
+.demo-note,.cover-caption{font-family:var(--body);font-size:.61rem;letter-spacing:.09em;color:#d4b8a2;z-index:4}
+@media(max-width:760px){
+ main > .intro:not(.final-cta){
+ background:
+ radial-gradient(ellipse at 54% 60%,#a64b285c,transparent 46%),
+ radial-gradient(ellipse at 88% 35%,#70351c57,transparent 55%),
+ linear-gradient(155deg,#130e0c,#2e1a13 43%,#412317 70%,#160f0c);
+ }
+ main > .intro:not(.final-cta)::after{
+ content:"";position:absolute;inset:auto 0 0;height:22%;pointer-events:none;z-index:2;
+ background:linear-gradient(to bottom,transparent,#160f0cbd 80%,#160f0c);
+ }
+ .cover-actions{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 27px);gap:clamp(12px,5vw,25px);flex-wrap:nowrap;align-items:center}
+ .cover-actions button{font-size:clamp(.78rem,3.8vw,1rem);min-height:44px;white-space:nowrap}
+ .demo-note{bottom:max(12px,env(safe-area-inset-bottom));right:7vw;font-size:clamp(.48rem,2.25vw,.61rem);line-height:1.3;letter-spacing:.045em}
+}
