@@ -204,6 +204,7 @@ function lineName(line) {
 }
 
 function update() {
+  $('premiumReceipt').hidden = true;
   persistCart();
   const entries = cartEntries();
   const count = entries.reduce((sum, line) => sum + line.count, 0);
@@ -304,8 +305,26 @@ $('simulateSend').onclick = () => {
   $('waStatus').textContent = '✓ Envio simulado com sucesso. Nenhuma mensagem foi enviada à Brasita.';
   $('simulateSend').textContent = 'Simulação concluída ✓';
   $('simulateSend').disabled = true;
+  showPremiumReceipt();
 };
 
 renderRail();
 render();
 update();
+
+let receiptText='';
+function showPremiumReceipt(){
+ const entries=cartEntries();if(!entries.length)return;
+ const total=entries.reduce((s,l)=>s+l.count*l.item.price,0);
+ const stamp=new Date().toLocaleString('pt-PT',{timeZone:'Europe/Lisbon'});
+ $('receiptMeta').textContent=stamp;
+ $('receiptLines').replaceChildren();
+ for(const line of entries){const row=document.createElement('div'),name=document.createElement('span'),price=document.createElement('strong');row.className='receipt-line';name.textContent=line.count+' × '+lineName(line);price.textContent=euros(line.count*line.item.price);row.append(name,price);$('receiptLines').append(row);}
+ $('receiptTotal').textContent=euros(total);
+ receiptText=['BRASITA','Talão demonstrativo',stamp,...entries.map(l=>l.count+' × '+lineName(l)+' — '+euros(l.count*l.item.price)),'Total estimado: '+euros(total),'Não é fatura nem confirmação de pedido.'].join('\n');
+ $('premiumReceipt').hidden=false;
+ $('premiumReceipt').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+ $('saveReceipt').focus({preventScroll:true});
+}
+$('saveReceipt').onclick=()=>{if(!receiptText)return;const url=URL.createObjectURL(new Blob([receiptText],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='brasita-talao.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+$('closeReceipt').onclick=()=>{$('premiumReceipt').hidden=true;$('cart').close();};
