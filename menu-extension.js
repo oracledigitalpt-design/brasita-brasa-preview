@@ -3,6 +3,18 @@ const $ = id => document.getElementById(id);
 const money = new Intl.NumberFormat('pt-PT', { style: 'currency', currency: 'EUR' });
 const euros = cents => money.format(cents / 100);
 const cart = new Map();
+const storageKey = 'brasita-cart-v1';
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+  if (Array.isArray(saved)) for (const [key,count] of saved) {
+    if (typeof key !== 'string' || !/^\d+(?::\d+)?$/.test(key) || !Number.isInteger(count) || count<1 || count>99) continue;
+    const [index,target] = key.split(':').map(Number);
+    if (!items[index] || (items[index].extra ? !items[target]?.burger : target !== undefined)) continue;
+    cart.set(key,count);
+  }
+  for (const key of cart.keys()) if (key.includes(':') && !cart.has(key.split(':')[1])) cart.delete(key);
+} catch {}
+function persistCart(){try{localStorage.setItem(storageKey,JSON.stringify([...cart]));}catch{}}
 const imageFor = item => 'catalog-assets/' + item.image + '.webp';
 const stageNode = $('stage');
 const cache = new Map();
@@ -192,6 +204,7 @@ function lineName(line) {
 }
 
 function update() {
+  persistCart();
   const entries = cartEntries();
   const count = entries.reduce((sum, line) => sum + line.count, 0);
   const total = entries.reduce((sum, line) => sum + line.count * line.item.price, 0);
