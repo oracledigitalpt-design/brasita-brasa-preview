@@ -296,9 +296,9 @@ function showPremiumReceipt(){
  $('receiptTotal').textContent=euros(total);
  receiptText=['BRASITA','Talão demonstrativo',stamp,...entries.map(l=>l.count+' × '+lineName(l)+' — '+euros(l.count*l.item.price)),'Total estimado: '+euros(total),'Não é fatura nem confirmação de pedido.'].join('\n');
  $('receiptStatus').textContent='';
- $('premiumReceipt').hidden=false;
+ const receipt=$('premiumReceipt'); receipt.hidden=false; receipt.classList.remove('printing'); void receipt.offsetWidth; receipt.classList.add('printing');
  $('premiumReceipt').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
- $('saveReceipt').focus({preventScroll:true});
+ 
 }
 $('saveReceipt').onclick=()=>{if(!receiptText)return;const url=URL.createObjectURL(new Blob([receiptText],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='brasita-talao.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 $('closeReceipt').onclick=()=>{$('premiumReceipt').hidden=true;$('cart').close();};
