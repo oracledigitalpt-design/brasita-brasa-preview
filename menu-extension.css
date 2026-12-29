@@ -87,8 +87,11 @@
   border-bottom:1px solid #aa9282;
 }
 #add:disabled { opacity:.5; cursor:default; }
-#stage[data-scale=compact] .pizza-stage #photo { max-width:100%; max-height:84%; }
+#stage[data-scale=compact] .pizza-stage #photo { max-width:92%; max-height:74%; }
 #stage[data-long-title=true] #word { font-size:clamp(44px,8.2vw,115px)!important; }
+@media(min-width:761px) {
+  .menu-discovery { margin-top:clamp(28px,6dvh,75px); }
+}
 @media(max-width:760px) {
   #stage[data-long-title=true] #word { font-size:clamp(33px,9vw,66px)!important; }
   .menu-categories { gap:17px; }

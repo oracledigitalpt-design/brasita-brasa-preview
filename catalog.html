@@ -72,7 +72,13 @@ const texts=stage.querySelectorAll('#word,#price,#name,#description,#ingredients
 texts.forEach(el=>{el.addEventListener('pointerdown',()=>{el.setAttribute('data-touch','');sound('touch')});for(const ev of ['pointerup','pointercancel','pointerleave'])el.addEventListener(ev,()=>el.removeAttribute('data-touch'))});
 for(const id of ['plus','minus'])get(id).addEventListener('click',()=>{pulse(get('quantity'),1.2);pulse(get('price'),1.045);feedback('touch')});
 for(const id of ['edgePrev','edgeNext','prev','next'])get(id).addEventListener('click',()=>{for(const key of ['word','price','name'])pulse(get(key),1.035)});
-let timer;get('add').addEventListener('click',()=>{feedback('add');pulse(get('basketCount'),1.25);pulse(get('add'),1.035);get('add').setAttribute('data-added','');get('add').textContent='Adicionado à seleção';clearTimeout(timer);timer=setTimeout(()=>{get('add').removeAttribute('data-added');get('add').textContent='Adicionar à seleção'},1300)});
+let timer;
+document.addEventListener('liveon:product-change', () => {
+  clearTimeout(timer);
+  get('add').removeAttribute('data-added');
+  get('add').textContent='Adicionar à seleção';
+});
+document.addEventListener('liveon:cart-add',()=>{feedback('add');pulse(get('basketCount'),1.25);pulse(get('add'),1.035);get('add').setAttribute('data-added','');get('add').textContent='Adicionado à seleção';clearTimeout(timer);timer=setTimeout(()=>{get('add').removeAttribute('data-added');get('add').textContent='Adicionar à seleção'},1300)});
 get('basket').addEventListener('click',()=>feedback('touch'));
 new MutationObserver(()=>{release();pulse(photo,1.025)}).observe(photo,{attributes:true,attributeFilter:['src']});
 stage.addEventListener('pointercancel',()=>{x=null});

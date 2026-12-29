@@ -135,7 +135,7 @@ function render(direction = 0) {
   craft.hidden = !item.craft;
   $('price').textContent = euros(item.price);
   $('counter').textContent = (indexes.indexOf(current) + 1) + ' / ' + indexes.length;
-  stageNode.dataset.scale = item.extra || group === 'Bebidas' ? 'compact' : 'hero';
+  stageNode.dataset.scale = item.extra || group === 'Bebidas' || group === 'Sobremesas' ? 'compact' : 'hero';
   stageNode.dataset.longTitle = String(item.name.length > 23);
   categoryButtons.forEach((button, index) => button.setAttribute('aria-pressed', String(groups[index] === group)));
   for (const button of $('menuRail').children) button.setAttribute('aria-current', String(Number(button.dataset.index) === current));
@@ -261,6 +261,7 @@ $('add').onclick = () => {
   changeCount(key, previous + added);
   update();
   $('notice').textContent = added + ' × ' + item.name + ' na seleção';
+  document.dispatchEvent(new CustomEvent('liveon:cart-add'));
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     $('basketCount').animate([{ scale: 1 }, { scale: 1.22 }, { scale: 1 }], { duration: 180 });
   }
