@@ -103,3 +103,5 @@
 #stage[data-scale=compact] .pizza-stage #photo{width:82%!important;height:78%!important;max-width:82%!important;max-height:78%!important;object-fit:contain;align-self:center;justify-self:center;margin:auto}
 #stage[data-scale=compact] aside{position:relative;z-index:10}
 @media(max-width:760px){#stage[data-scale=compact] .pizza-stage{height:clamp(210px,37dvh,350px);margin-inline:0;width:100%;padding-bottom:44px}}
+
+.visit-info{padding:24px 6vw 40px;background:var(--paper);color:var(--ink);font:500 .9rem/1.6 var(--body)}.visit-info h2{font:700 1.8rem/1.1 var(--display);color:var(--brand);margin:0 0 12px}.visit-info p{margin:4px 0}.visit-info a{color:var(--brand);text-decoration:underline}
