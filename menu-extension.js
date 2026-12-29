@@ -255,9 +255,6 @@ function update() {
   }
   $('total').textContent = euros(total);
   $('whatsappDemo').disabled = !count;
-  $('waPreview').hidden = true;
-  $('waStatus').textContent = '';
-  $('simulateSend').disabled = false;
   refreshTarget();
 }
 
@@ -283,31 +280,7 @@ $('add').onclick = () => {
 
 $('basket').onclick = () => $('cart').showModal();
 $('close').onclick = () => $('cart').close();
-let x=null,startY=0,last=performance.now(),acc=0,armed=false;const entered=performance.now();$('stage').addEventListener('pointerdown',e=>{x=e.target.closest('button,a,select,input')?null:e.clientX;startY=e.clientY});$('stage').addEventListener('pointerup',e=>{if(x!==null&&Math.abs(e.clientX-x)>45&&Math.abs(e.clientX-x)>Math.abs(e.clientY-startY)*1.5)move(e.clientX<x?1:-1);x=null});$('stage').addEventListener('wheel',e=>{const now=performance.now();if(now-entered<1200){last=now;return}if(Math.abs(e.deltaX)<Math.abs(e.deltaY)*1.5){last=now;return}e.preventDefault();if(now-last>350){acc=0;armed=true}if(!armed){last=now;return;}if(acc!==Infinity){acc+=e.deltaX;if(Math.abs(acc)>45){move(Math.sign(acc));acc=Infinity}}last=now},{passive:false});addEventListener('keydown',e=>{if(!$('cart').open&&!e.target.closest?.('button,a,select,input')&&e.key==='ArrowRight')move(1);if(!$('cart').open&&!e.target.closest?.('button,a,select,input')&&e.key==='ArrowLeft')move(-1)});$('replay').onclick=()=>{window.top.location.href=new URL('./',location.href).href};$('keepShopping').onclick=()=>$('cart').close();$('backPreview').onclick=()=>{$('waPreview').hidden=true;$('whatsappDemo').focus()};
-$('whatsappDemo').onclick = () => {
-  const entries = cartEntries();
-  if (!entries.length) return;
-  const total = entries.reduce((sum, line) => sum + line.count * line.item.price, 0);
-  $('waMessage').textContent = [
-    'Olá, Brasita! Gostaria de fazer o seguinte pedido:', '',
-    ...entries.map(line => line.count + ' × ' + lineName(line) + ' — ' + euros(line.count * line.item.price)),
-    '', 'Total estimado: ' + euros(total), 'Podem confirmar a disponibilidade e a recolha?',
-  ].join('\n');
-  $('waPreview').hidden = false;
-  $('waStatus').textContent = '';
-  $('simulateSend').disabled = false;
-  $('simulateSend').textContent = 'Simular envio ➤';
-  $('waPreview').scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  $('simulateSend').focus({ preventScroll: true });
-};
-
-$('simulateSend').onclick = () => {
-  $('waStatus').textContent = '✓ Envio simulado com sucesso. Nenhuma mensagem foi enviada à Brasita.';
-  $('simulateSend').textContent = 'Simulação concluída ✓';
-  $('simulateSend').disabled = true;
-  showPremiumReceipt();
-};
-
+let x=null,startY=0,last=performance.now(),acc=0,armed=false;const entered=performance.now();$('stage').addEventListener('pointerdown',e=>{x=e.target.closest('button,a,select,input')?null:e.clientX;startY=e.clientY});$('stage').addEventListener('pointerup',e=>{if(x!==null&&Math.abs(e.clientX-x)>45&&Math.abs(e.clientX-x)>Math.abs(e.clientY-startY)*1.5)move(e.clientX<x?1:-1);x=null});$('stage').addEventListener('wheel',e=>{const now=performance.now();if(now-entered<1200){last=now;return}if(Math.abs(e.deltaX)<Math.abs(e.deltaY)*1.5){last=now;return}e.preventDefault();if(now-last>350){acc=0;armed=true}if(!armed){last=now;return;}if(acc!==Infinity){acc+=e.deltaX;if(Math.abs(acc)>45){move(Math.sign(acc));acc=Infinity}}last=now},{passive:false});addEventListener('keydown',e=>{if(!$('cart').open&&!e.target.closest?.('button,a,select,input')&&e.key==='ArrowRight')move(1);if(!$('cart').open&&!e.target.closest?.('button,a,select,input')&&e.key==='ArrowLeft')move(-1)});$('replay').onclick=()=>{window.top.location.href=new URL('./',location.href).href};$('keepShopping').onclick=()=>$('cart').close();$('whatsappDemo').onclick = () => showPremiumReceipt();
 renderRail();
 render();
 update();
@@ -322,9 +295,12 @@ function showPremiumReceipt(){
  for(const line of entries){const row=document.createElement('div'),name=document.createElement('span'),price=document.createElement('strong');row.className='receipt-line';name.textContent=line.count+' × '+lineName(line);price.textContent=euros(line.count*line.item.price);row.append(name,price);$('receiptLines').append(row);}
  $('receiptTotal').textContent=euros(total);
  receiptText=['BRASITA','Talão demonstrativo',stamp,...entries.map(l=>l.count+' × '+lineName(l)+' — '+euros(l.count*l.item.price)),'Total estimado: '+euros(total),'Não é fatura nem confirmação de pedido.'].join('\n');
+ $('receiptStatus').textContent='';
  $('premiumReceipt').hidden=false;
  $('premiumReceipt').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
  $('saveReceipt').focus({preventScroll:true});
 }
 $('saveReceipt').onclick=()=>{if(!receiptText)return;const url=URL.createObjectURL(new Blob([receiptText],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='brasita-talao.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 $('closeReceipt').onclick=()=>{$('premiumReceipt').hidden=true;$('cart').close();};
+
+$('receiptWhatsApp').onclick=()=>{$('receiptStatus').textContent='Simulação concluída. Nenhuma mensagem foi enviada à Brasita.';};
