@@ -97,3 +97,9 @@
   .menu-categories { gap:17px; }
   .menu-discovery { padding-top:1rem; }
 }
+
+/* Compact products stay within their own image column. */
+#stage[data-scale=compact] .pizza-stage{overflow:hidden;min-width:0;isolation:isolate}
+#stage[data-scale=compact] .pizza-stage #photo{width:82%!important;height:78%!important;max-width:82%!important;max-height:78%!important;object-fit:contain;align-self:center;justify-self:center;margin:auto}
+#stage[data-scale=compact] aside{position:relative;z-index:10}
+@media(max-width:760px){#stage[data-scale=compact] .pizza-stage{height:clamp(210px,37dvh,350px);margin-inline:0;width:100%;padding-bottom:44px}}
