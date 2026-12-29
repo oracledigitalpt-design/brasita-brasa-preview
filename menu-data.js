@@ -17,7 +17,7 @@ const BRASITA_MENU = (() => {
     ['Pimentos Padrón', 'Dose de 100 g.', 'Pimentos Padrón fritos, flor de sal e azeite.', 450, 'padron', P],
     ['Vazia na Parrilla', 'Bife da vazia de 200 g grelhado na brasa.', 'Bife da vazia, molho chimichurri e batatas parrilleras.', 1550, 'vazia', P],
     ['Crème Brûlée de Milho Doce', 'Creme artesanal de milho doce com crosta de açúcar caramelizado.', '', 400, 'brulee', D],
-    ['Sobremesa do Dia', 'Criação diária da True Munchies. Consulta a equipa para conhecer a sobremesa disponível.', '', 600, 'sobremesa-dia', D],
+    ['Sobremesa do Dia', 'Criação diária da Brasita. Consulta a equipa para conhecer a sobremesa disponível.', '', 600, 'sobremesa-dia', D],
     ['Água 50 cl', '', '', 180, 'agua', W],
     ['Água das Pedras', 'Água com gás.', '', 220, 'pedras', W],
     ['Coca-Cola', '', '', 250, 'cola', W],
