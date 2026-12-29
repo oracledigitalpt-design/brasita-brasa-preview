@@ -255,6 +255,7 @@ function update() {
   }
   $('total').textContent = euros(total);
   $('whatsappDemo').disabled = !count;
+  $('clearCart').disabled = !count;
   refreshTarget();
 }
 
@@ -304,3 +305,5 @@ $('saveReceipt').onclick=()=>{if(!receiptText)return;const url=URL.createObjectU
 $('closeReceipt').onclick=()=>{$('premiumReceipt').hidden=true;$('cart').close();};
 
 $('receiptWhatsApp').onclick=()=>{$('receiptStatus').textContent='Simulação concluída. Nenhuma mensagem foi enviada à Brasita.';};
+
+$('clearCart').onclick=()=>{if(!cart.size)return;cart.clear();receiptText='';$('receiptLines').replaceChildren();$('receiptStatus').textContent='';update();$('keepShopping').focus();};
